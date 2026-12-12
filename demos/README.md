@@ -5,8 +5,8 @@
 | Open in a browser | What to look for | Source |
 | --- | --- | --- |
 | [Mars Stereo](https://dicnunz.github.io/demos/mars-stereo/) | Measure depth at a matching pixel and rotate the terrain. | [Reconstruction](https://github.com/dicnunz/mars-stereo) |
-| [Cylindre](https://dicnunz.github.io/cylindre/) | Hold the third gate. Fifteen of the steel balls stay put. | [Mechanism](https://github.com/dicnunz/cylindre) |
-| [Import Graph](https://dicnunz.github.io/demos/boundary-atlas/) | Follow the dependencies behind a warning in a sample TypeScript project. | [Analyzer](https://github.com/dicnunz/import-graph) |
+| [Cylindre](https://dicnunz.github.io/cylindre/) | Hold gate 3 on the [live score](https://dicnunz.github.io/cylindre/?score) and count the missing impacts. | [Mechanism](https://github.com/dicnunz/cylindre) |
+| [Import Graph](https://dicnunz.github.io/demos/boundary-atlas/) | Isolate the four imports from checkout in a sample TypeScript project. | [Analyzer](https://github.com/dicnunz/import-graph) |
 | [Crumby coloring](https://dicnunz.github.io/demos/crumby/) | Check every coloring of Pintér’s graph or [inspect a certificate](https://dicnunz.github.io/demos/crumby/certificate-inspector.html). | [Verification](https://github.com/dicnunz/crumby-coloring) |
 | [Quartet Recovery](https://dicnunz.github.io/demos/quartet-recovery/) | Listen to a recovered Schubert score and inspect the transcription errors. | [Scoring](https://github.com/dicnunz/quartet-recovery) |
 | [EHT Imaging](https://dicnunz.github.io/demos/eht-imaging/) | Compare six saved reconstructions of M87 as stations drop out. | [Imaging](https://github.com/dicnunz/eht-imaging) |

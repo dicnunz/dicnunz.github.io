@@ -1,21 +1,26 @@
 # Nicholas Dunzelman
 
-Source for [dicnunz.github.io](https://dicnunz.github.io/). A short personal profile in plain HTML and CSS. [Project demos](demos/README.md) keep their original URLs.
+[Selected work](https://dicnunz.github.io/demos/) · [Demo index and source code](demos/README.md) · [About me](https://dicnunz.github.io/)
 
-## Preview and check
+[![A pinned barrel releases steel balls onto the rails of Cylindre.](previews/cylindre.jpg)](https://dicnunz.github.io/cylindre/)
+
+In [Cylindre](https://github.com/dicnunz/cylindre), a pin releases a steel ball. The first collision with an instrument plays the note. Hold the third gate to hear the same score with one lane blocked.
+
+## Run the site
+
+The site is static. From this directory, run `python3 -m http.server 8000 --bind 127.0.0.1` and open [the demo index](http://127.0.0.1:8000/demos/).
 
 ```sh
 npm ci
 npm run check
+npx playwright install chromium
 npm run test:browser
 ```
 
-For a local preview, run `python3 -m http.server 8000` and open http://localhost:8000. Browser tests require Playwright Chromium (`npx playwright install chromium`). They check desktop and mobile layouts, image loading, navigation, and demo interactions.
+The checks cover page metadata, local references, image loading, keyboard control and interactions at desktop and phone widths. GitHub Pages publishes the main branch.
 
-## Content
+## Sources
 
-Project descriptions follow the linked repositories. Preview images show actual results or running software. Mars imagery comes from NASA/JPL-Caltech. Golden Record source terms appear in the [data notice](https://github.com/dicnunz/golden-record/blob/main/DATA-NOTICE.md).
+Each project has its own repository. [Source revisions](demos/sources.json) identify the snapshots here. A saved run keeps its original revision until the underlying data changes.
 
-Develop demos in their own repositories, copy reviewed builds into `demos/`, and record their origin in [sources.json](demos/sources.json). Preserve saved-run and synthetic-data labels. Public display names may differ from compatibility paths.
-
-GitHub Pages publishes this repository.
+The stereo pair comes from [NASA/JPL-Caltech](https://github.com/dicnunz/mars-stereo/blob/main/data/NOTICE.md). See the [Golden Record data notice](https://github.com/dicnunz/golden-record/blob/main/DATA-NOTICE.md) for signal provenance and reuse. The project images come from [Cylindre](https://github.com/dicnunz/cylindre), [Import Graph](https://github.com/dicnunz/import-graph) and [Crumby coloring](https://github.com/dicnunz/crumby-coloring).

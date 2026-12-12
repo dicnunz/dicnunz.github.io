@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selected work · Nicholas Dunzelman</title>
+  <meta name="description" content="Switch between Spirit’s cameras, listen to a mechanical music machine and inspect the code behind four interactive projects.">
+  <meta property="og:title" content="Selected work · Nicholas Dunzelman">
+  <meta property="og:description" content="Four projects you can try in a browser, with source and recorded results.">
+  <meta property="og:image" content="https://dicnunz.github.io/previews/cylindre.jpg">
+  <meta property="og:image:alt" content="A simulated musical barrel, nine rails and their instruments">
+  <meta property="og:url" content="https://dicnunz.github.io/demos/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://dicnunz.github.io/demos/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css?v=20261023b">
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to projects</a>
+  <header>
+    <a href="/">Nicholas Dunzelman</a>
+    <h1>Selected work</h1>
+    <a href="https://github.com/dicnunz" rel="me">GitHub</a>
+  </header>
+
+  <main id="work" tabindex="-1">
+    <section class="pair lead" aria-labelledby="mars">
+      <div class="copy">
+        <h2 id="mars"><a href="mars-stereo/">Mars Stereo</a></h2>
+        <p>The Spirit rover took these photographs on March 1, 2006. Switch cameras and watch the marked boulder move against the ridge.</p>
+        <p>The cameras sat 20.03 cm apart. The boulder’s shift of 49.875 pixels puts it about <strong>4.62 m</strong> ahead of the rover’s camera.</p>
+        <div class="links">
+          <a href="mars-stereo/">Measure another point</a>
+          <a href="https://github.com/dicnunz/mars-stereo" aria-label="Mars Stereo source">Source</a>
+        </div>
+      </div>
+      <figure class="stereo">
+        <fieldset>
+          <legend>Spirit navigation cameras</legend>
+          <label><input type="radio" name="eye" value="left" checked> Left camera</label>
+          <label><input type="radio" name="eye" value="right"> Right camera</label>
+        </fieldset>
+        <div class="photo">
+          <img class="left" src="mars-stereo/assets/left.png" width="1024" height="1024" alt="Spirit’s left camera. The center rock is marked at column 522.">
+          <img class="right" src="mars-stereo/assets/right.png" width="1024" height="1024" alt="Spirit’s right camera. The same point on the rock is at column 472.125.">
+          <span class="mark" aria-hidden="true"></span>
+        </div>
+        <figcaption>Spirit, sol 767 · <a href="https://github.com/dicnunz/mars-stereo/blob/main/data/NOTICE.md">NASA/JPL-Caltech</a></figcaption>
+      </figure>
+    </section>
+
+    <div class="pair studies">
+      <section aria-labelledby="music">
+        <a href="https://dicnunz.github.io/cylindre/" aria-label="Play Cylindre"><img src="/previews/cylindre.jpg" width="1920" height="1080" alt="A pinned barrel above nine rails, metal bars and drums"></a>
+        <h2 id="music"><a href="https://dicnunz.github.io/cylindre/">Cylindre</a></h2>
+        <p>Pins on a rotating barrel release 76 steel balls. The first impact of each ball plays a note. Hold the third gate to hear what Grieg’s score sounds like with 15 notes missing.</p>
+        <div class="links">
+          <a href="https://dicnunz.github.io/cylindre/">Run the machine</a>
+          <a href="https://github.com/dicnunz/cylindre" aria-label="Cylindre source">Source</a>
+        </div>
+      </section>
+      <section aria-labelledby="imports">
+        <a href="boundary-atlas/" aria-label="Open the Import Graph example"><img src="/previews/import-graph.jpg" width="1440" height="1000" alt="Four imports from checkout highlighted in a nine-file dependency graph"></a>
+        <h2 id="imports"><a href="boundary-atlas/">Import Graph</a></h2>
+        <p>In this TypeScript example, the checkout module depends on four other features. Isolate the warning to see exactly which imports cross those boundaries.</p>
+        <div class="links">
+          <a href="boundary-atlas/">Trace the imports</a>
+          <a href="https://github.com/dicnunz/import-graph" aria-label="Import Graph source">Source</a>
+        </div>
+      </section>
+    </div>
+
+    <section class="pair coloring" aria-labelledby="graph">
+      <div class="copy">
+        <h2 id="graph"><a href="crumby/">Crumby coloring</a></h2>
+        <p>A blue vertex can have at most one blue neighbor. The blue square f₂ has two of them, g₂ and h₂. Remove h₂ and the coloring works.</p>
+        <p>József Pintér proved that no coloring of the full graph satisfies all three rules. The browser checks every one of the 262,144 possibilities.</p>
+        <div class="links">
+          <a href="crumby/">Change a vertex</a>
+          <a href="https://github.com/dicnunz/crumby-coloring" aria-label="Crumby coloring source">Source</a>
+        </div>
+      </div>
+      <a href="crumby/" aria-label="Explore Pintér’s graph"><img src="/previews/pinter.svg" width="1000" height="296" alt="Vertex f₂ is blue and has two blue neighbors, g₂ and h₂."></a>
+    </section>
+  </main>
+  <footer>
+    <a href="https://github.com/dicnunz/dicnunz.github.io/tree/main/demos">All demos and sources</a>
+    <a href="/">About Nicholas</a>
+  </footer>
+</body>
+</html>

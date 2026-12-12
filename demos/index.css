@@ -1,0 +1,88 @@
+body {
+  max-width: 1160px;
+  padding-inline: clamp(20px, 5vw, 52px);
+  margin-inline: auto;
+  line-height: 1.48;
+  --rule: 1px solid #d8dad6;
+}
+header, footer, .links, fieldset { display: flex; align-items: center; }
+header, footer { gap: 16px; padding: 20px 0; }
+header, main > * { border-bottom: var(--rule); }
+header > :last-child, footer > :last-child { margin-left: auto; }
+header a:first-child { font-weight: 600; color: var(--ink); }
+header h1 { font: inherit; margin: 0; color: var(--muted); border-left: var(--rule); padding-left: 16px; }
+header a, footer a, .links a { display: inline-flex; align-items: center; min-height: 44px; }
+header a, h2 a, footer a { text-decoration: none; }
+header a:hover, footer a:hover, h2 a:hover { text-decoration: underline; }
+h2 {
+  margin: 0 0 14px;
+  color: var(--ink);
+  font-size: clamp(26px, 2.8vw, 36px);
+  letter-spacing: -.038em;
+  line-height: 1.12;
+  font-weight: 600;
+}
+h2 a { color: inherit; text-decoration-thickness: .06em; text-underline-offset: .12em; }
+p { font-size: clamp(16px, 1.65vw, 19px); max-width: 44ch; text-wrap: pretty; }
+strong { color: var(--ink); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.links { flex-wrap: wrap; column-gap: 24px; }
+.links a:last-child, figcaption, figcaption a { color: var(--muted); }
+.links a:hover, figcaption a:hover { color: var(--ink); }
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: clamp(36px, 6vw, 84px);
+  padding: clamp(40px, 5vw, 72px) 0;
+  align-items: center;
+}
+.lead { grid-template-columns: 1.15fr 1fr; }
+.lead h2 { font: 400 clamp(44px, 5.7vw, 76px)/1.07 Georgia, "Times New Roman", serif; letter-spacing: -.045em; margin-bottom: 24px; }
+.lead .copy { grid-column: 2; grid-row: 1; }
+.lead p { font-size: clamp(17px, 1.8vw, 21px); }
+img { display: block; width: 100%; height: auto; }
+figure, fieldset { border: none; margin: 0; padding: 0; min-width: 0; }
+.stereo { display: grid; grid-template-columns: auto auto; align-items: center; row-gap: 6px; }
+.photo { position: relative; grid-column: 1/-1; grid-row: 1; }
+.photo .right, .stereo:has([value="right"]:checked) .left { display: none; }
+.stereo:has([value="right"]:checked) .right { display: block; }
+.mark {
+  position: absolute;
+  /* Pixel centers in the rectified pair. Left x 522, right x 472.125, y 407. */
+  left: calc(522.5 / 1024 * 100%);
+  top: calc(407.5 / 1024 * 100%);
+  transform: translate(-50%, -50%);
+  width: 7%;
+  aspect-ratio: 1;
+  border: 2px solid #ffdd58;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #160b0050, inset 0 0 0 1px #160b0050;
+  pointer-events: none;
+}
+.stereo:has([value="right"]:checked) .mark { left: calc(472.625 / 1024 * 100%); }
+fieldset { flex-wrap: wrap; column-gap: 18px; font-size: 14px; }
+legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; }
+input { margin: 0; accent-color: var(--link); width: 16px; height: 16px; }
+figcaption { font-size: 12px; justify-self: end; }
+.studies { align-items: stretch; gap: clamp(30px, 4vw, 52px); }
+.studies section { display: flex; flex-direction: column; }
+.studies section > a { display: block; margin-bottom: 24px; }
+.studies section + section img { outline: 1px solid #dde0e2; outline-offset: -1px; }
+.studies .links { margin-top: auto; }
+.coloring { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+footer { padding-bottom: 32px; font-size: 15px; }
+@media (max-width: 1020px) {
+  .stereo { grid-template-columns: 1fr; gap: 0; }
+  figcaption { justify-self: start; }
+}
+@media (max-width: 760px) {
+  header { flex-wrap: wrap; padding-block: 12px; gap: 0; }
+  header h1 { order: 1; flex-basis: 100%; font-size: 15px; border: none; padding: 0; }
+  .pair { display: flex; flex-direction: column; gap: 28px; align-items: stretch; padding: 32px 0; }
+  .lead .copy { order: 1; }
+  .lead h2 { margin-bottom: 12px; }
+  .coloring .copy { order: 1; }
+  .studies { gap: 42px; }
+  .studies section > a { margin-bottom: 18px; }
+  footer { font-size: 14px; }
+}

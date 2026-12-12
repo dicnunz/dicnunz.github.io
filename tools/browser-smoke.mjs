@@ -101,6 +101,30 @@ async function homepage(page) {
   await countEquals(page.locator("img.portrait"), 1);
 }
 
+async function selectedWork(page) {
+  const photo = page.locator(".photo");
+  const marker = page.locator(".mark");
+  const leftCamera = page.getByRole("radio", { name: "Left camera" });
+  const rightCamera = page.getByRole("radio", { name: "Right camera" });
+  const checkColumn = async (column) => {
+    const frame = await photo.boundingBox();
+    const point = await marker.boundingBox();
+    const center = point.x + point.width / 2 - frame.x;
+    assert.ok(Math.abs(center - (column + 0.5) * frame.width / 1024) < 0.5, "Marker must follow the same rock");
+  };
+  assert.ok(await leftCamera.isChecked());
+  await checkColumn(522);
+  await rightCamera.check();
+  assert.ok(await photo.locator(".right").isVisible());
+  assert.ok(await photo.locator(".left").isHidden());
+  await checkColumn(472.125);
+  await rightCamera.press("ArrowLeft");
+  assert.ok(await leftCamera.isChecked());
+  await checkColumn(522);
+  await countEquals(page.locator("main section h2 a"), 4);
+  await countEquals(page.locator('main a[href^="https://github.com/dicnunz/"][aria-label$=" source"]'), 4);
+}
+
 async function boundary(page) {
   assert.equal(await page.title(), "Import Graph for TypeScript and JavaScript");
   await page.getByRole("link", { name: "Import Graph report workspace", exact: true }).waitFor({ state: "visible" });
@@ -381,6 +405,7 @@ async function hiddenLeaf(page) {
  await page.getByRole('heading',{name:'Controls',exact:true}).waitFor({state:'visible'});
 }
 const pages = [
+  { name: "selected-work", route: "/demos/", heading: "Selected work", run: selectedWork },
  {name:'vehicle-physics',route:'/demos/vehicle-physics/',heading:'Vehicle Physics',run:vehicle},
  {name:'hidden-leaf',route:'/demos/hidden-leaf/',heading:'Hidden Leaf',run:hiddenLeaf},
   { name: "quartet-recovery", route: "/demos/quartet-recovery/", heading: "Quartet Recovery", run: quartet },

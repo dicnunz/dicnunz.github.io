@@ -1,1 +1,42 @@
-const D=window.DATA, $=id=>document.getElementById(id);let index=0;const select=$('choice'),range=$('position');function metadata(rows){$('meta').replaceChildren(...rows.flatMap(([k,v])=>{const a=document.createElement('dt'),b=document.createElement('dd');a.textContent=k;b.textContent=v;return[a,b]}))}function show(i){index=Math.max(0,Math.min(D.items.length-1,Number(i)));const x=D.items[index];select.value=index;range.value=index;$('previous').disabled=index===0;$('next').disabled=index===D.items.length-1;$('position').setAttribute('aria-valuetext',x.label);$('caption').textContent=x.label;$('note').textContent=x.note||'';metadata(x.metrics||[]);if(D.kind==='gallery'){$('visual').src=x.asset;$('visual').alt=x.alt||x.label}if(D.kind==='eht'){const c=$('visual'),ctx=c.getContext('2d');ctx.clearRect(0,0,48,48);c.hidden=!x.pixels;$('empty').hidden=!!x.pixels;if(x.pixels){const im=ctx.createImageData(48,48);x.pixels.forEach((v,j)=>{const t=Math.max(0,Math.min(1,v/D.maximum));im.data.set([255*Math.min(1,t*2),255*Math.max(0,Math.min(1,t*2-.5)),255*Math.max(0,t*2-1),255],j*4)});ctx.putImageData(im,0,0)}}if(D.kind==='apollo'){for(const k of ['P','V','N','R1','R2','R3'])$(k).textContent=x.state[k]||' ';$('trace').textContent=x.trace}}D.items.forEach((x,i)=>{const o=document.createElement('option');o.value=i;o.textContent=x.label;select.append(o)});range.max=D.items.length-1;select.addEventListener('change',()=>show(select.value));range.addEventListener('input',()=>show(range.value));$('previous').addEventListener('click',()=>show(index-1));$('next').addEventListener('click',()=>show(index+1));show(0);
+"use strict";
+
+const { pages, bpm, strict, aligned } = window.SCORE;
+const byId = (id) => document.getElementById(id);
+const select = byId("choice");
+const slider = byId("position");
+const image = byId("visual");
+const link = byId("caption");
+const percent = (value) => (100 * value).toFixed(2) + "%";
+
+byId("tempo").textContent = bpm;
+byId("strict").textContent = percent(strict.pitch_onset);
+byId("strict-duration").textContent = percent(strict.pitch_onset_duration);
+byId("aligned").textContent = percent(aligned.pitch_onset);
+byId("aligned-duration").textContent = percent(aligned.pitch_onset_duration);
+
+// The eight scan pages, Verovio pagination and the performance timeline
+// have different boundaries. A page change must never seek the recording.
+function show(page) {
+  select.value = slider.value = String(page);
+  const label = "Page " + (page + 1) + " of " + pages.length;
+  slider.setAttribute("aria-valuetext", label);
+  byId("previous").disabled = page === 0;
+  byId("next").disabled = page === pages.length - 1;
+  image.src = pages[page];
+  image.alt = "Recovered quartet notation. " + label + " of the engraving.";
+  link.href = pages[page];
+  link.textContent = "Open page " + (page + 1) + " at full size";
+}
+
+pages.forEach((_, page) => {
+  const option = document.createElement("option");
+  option.value = String(page);
+  option.textContent = "Page " + (page + 1) + " of " + pages.length;
+  select.append(option);
+});
+slider.max = String(pages.length - 1);
+select.addEventListener("change", () => show(Number(select.value)));
+slider.addEventListener("input", () => show(Number(slider.value)));
+byId("previous").addEventListener("click", () => show(Number(slider.value) - 1));
+byId("next").addEventListener("click", () => show(Number(slider.value) + 1));
+show(0);

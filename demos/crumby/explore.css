@@ -1,0 +1,116 @@
+:root {
+  color-scheme: light;
+  --ink: #152438;
+  --muted: #46596d;
+  --red: #bb2240;
+  --blue: #165cb2;
+  --edge: #758699;
+  --rule: #ccd6e0;
+  font: 100%/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: white;
+}
+
+* { box-sizing: border-box; }
+body, p, ul, h1, h2 { margin: 0; }
+main { width: min(65rem, 92%); margin: 0 auto; padding: clamp(1.25rem, 5vw, 4rem) 0; }
+a { color: #124b8f; text-underline-offset: .19em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible, button:focus-visible { outline: 3px dashed var(--ink); outline-offset: 4px; }
+header, .topline, .actions, .feedback { display: flex; flex-wrap: wrap; align-items: center; gap: .625rem 1rem; }
+header, .feedback { justify-content: space-between; }
+header a, #hint, .credit { color: var(--muted); font-size: .9rem; }
+h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: normal; line-height: 1.1; }
+h1 { font-size: clamp(2.25rem, 5.6vw, 4rem); letter-spacing: -.045em; }
+h2 { font-size: 1.65rem; letter-spacing: -.02em; }
+.question { margin-top: .85rem; font-size: clamp(1rem, 2vw, 1.22rem); }
+
+.rules {
+  list-style: none;
+  padding: 0;
+  margin: 1.6rem 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: .55rem 2.25rem;
+}
+
+.rules li { display: grid; grid-template-columns: 1.65rem 1fr; column-gap: .6rem; }
+.symbol { display: block; width: .9rem; height: .9rem; justify-self: center; margin-top: .3rem; }
+.blue { background: var(--blue); border-radius: 12%; }
+.red { background: var(--red); border-radius: 50%; }
+.chain {
+  margin-top: .7rem;
+  height: 2px;
+  color: var(--red);
+  background: currentColor;
+}
+.chain::before {
+  content: "";
+  display: block;
+  width: .36rem;
+  height: .36rem;
+  margin-top: calc(1px - .18rem);
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: .43rem 0, .86rem 0, 1.29rem 0;
+}
+
+#experiment { padding-top: 1.3rem; border-top: 1px solid var(--rule); }
+button {
+  min-height: 2.75rem;
+  background: white;
+  color: var(--ink);
+  border: 1px solid var(--edge);
+  border-radius: .35rem;
+  padding: .6rem 1rem;
+  font: 550 .95rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+#toggle { background: var(--ink); border-color: var(--ink); color: white; }
+#count { font-size: clamp(1rem, 2vw, 1.18rem); font-variant-numeric: tabular-nums; }
+#diagram { position: relative; margin: 1.25rem auto; }
+#edges { display: block; width: 100%; height: auto; }
+#edges line { stroke: var(--edge); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#edges .conflict { stroke: var(--ink); stroke-width: 4; }
+.vertex {
+  position: absolute;
+  width: clamp(2.5rem, 5vw, 3.55rem);
+  aspect-ratio: 1;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  transform: translate(-50%, -50%);
+  font: italic clamp(1.25rem, 2.35vw, 1.75rem)/1 Georgia, serif;
+  color: white;
+  touch-action: manipulation;
+}
+.vertex.conflict { box-shadow: 0 0 0 3px white, 0 0 0 5px var(--ink); }
+.vertex:focus-visible { outline-offset: 7px; }
+@media (hover: hover) {
+  button:not(.vertex):hover { background: #eef3fa; }
+  #toggle:hover { background: #2e4863; }
+  .vertex:hover { filter: brightness(.8); }
+}
+#status { font-size: 1.08rem; font-weight: 580; }
+#hint { margin-top: .5rem; }
+footer { border-top: 1px solid var(--rule); padding-top: 1.5rem; margin-top: 1.6rem; }
+footer p { max-width: 75ch; margin-top: .8rem; }
+@media (max-width: 52rem) {
+  .rules { grid-template-columns: 1fr; margin: 1rem 0 1.2rem; font-size: .95rem; }
+  .feedback { align-items: flex-start; flex-direction: column; }
+}
+@media (max-width: 39rem) {
+  header { row-gap: .4rem; }
+  #diagram { max-width: 22rem; }
+  .vertex { width: clamp(1.9rem, 10vw, 2.6rem); font-size: 1.15rem; }
+  .topline { gap: .75rem; }
+  .actions { gap: .5rem; }
+  #count, #status { font-size: .96rem; }
+  button { padding-inline: .75rem; font-size: .9rem; }
+}
+@media (forced-colors: active) {
+  .vertex { border: 2px solid ButtonText; }
+  .vertex.conflict { border: 5px double ButtonText; }
+  #edges line { stroke: CanvasText; }
+  .symbol { border: 2px solid CanvasText; }
+}

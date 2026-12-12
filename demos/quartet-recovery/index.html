@@ -1,1 +1,65 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quartet Recovery</title><meta name="description" content="Inspect the editable-score result behind the synthesized quartet."><meta property="og:title" content="Quartet Recovery"><meta property="og:description" content="Inspect the editable-score result behind the synthesized quartet."><link rel="stylesheet" href="style.css"></head><body class="score"><main><header><a href="https://github.com/dicnunz/quartet-recovery">Source &amp; method ↗</a><div class="eyebrow">Recorded results / quartet-recovery</div><h1>Quartet Recovery</h1><p>Inspect the editable-score result behind the synthesized quartet.</p></header><div class="viewer"><figure class="frame"><img id="visual" src="assets/page-01.svg" alt="Recovered notation · page 1 of 72" decoding="async"></figure><div class="controls"><label for="choice">Choose a recorded result</label><div class="row"><button id="previous" aria-label="Previous result">←</button><select id="choice"></select><button id="next" aria-label="Next result">→</button></div><label for="position">Move through results</label><input id="position" type="range" min="0" value="0" step="1"></div><section><h2 id="caption"></h2><p id="note"></p><dl id="meta"></dl></section></div><aside><h2>Method and limitations</h2><p>Strict comparison retains structural and transcription errors. Reference-assisted alignment explains some measure shifts, but it is not an independent benchmark. The reference was revealed after the prediction freeze and did not repair the performance. The source repository includes the scan, MusicXML and complete audio.</p><a href="https://github.com/dicnunz/quartet-recovery#readme">Read provenance, verification and limitations</a></aside><footer>Controls select existing outputs. No scientific pipeline runs in this page. <a href="sources.json">Asset provenance</a>.</footer><noscript><p>Enable JavaScript to select the recorded outputs, or follow the source link to inspect them directly.</p></noscript></main><script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quartet Recovery | Schubert, D. 703</title>
+  <meta name="description" content="Hear a four-part performance synthesized from eight scanned pages of Schubert’s Quartettsatz and inspect the uncorrected notation.">
+  <meta property="og:title" content="Quartet Recovery | Schubert, D. 703">
+  <meta property="og:description" content="Listen to the transcription and compare its strict and reference-assisted scores.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <div class="recording">
+      <h1>Quartet Recovery</h1>
+      <p class="work">Franz Schubert<br><i>Quartettsatz</i> in C minor, D. 703</p>
+      <p>Audiveris read eight scanned pages. Both the engraving and the four synthesized string parts use its uncorrected transcription, including missing measures and broken ties.</p>
+      <audio id="performance" controls preload="metadata" src="assets/performance.mp3" aria-label="Synthesized performance of the recovered quartet">
+        <a href="assets/performance.mp3">Open the MP3 recording</a>
+      </audio>
+      <p class="tempo">Playback runs at <span id="tempo"></span> quarter notes per minute. Turn the pages independently of the audio.</p>
+    </div>
+
+    <figure>
+      <div class="controls">
+        <button id="previous" aria-label="Previous result" title="Previous page">←</button>
+        <select id="choice" aria-label="Go to engraved page"></select>
+        <input id="position" type="range" min="0" step="1" value="0" aria-label="Browse engraved pages">
+        <button id="next" aria-label="Next result" title="Next page">→</button>
+      </div>
+      <img id="visual" src="assets/page-01.svg" alt="Recovered quartet notation, engraved page 1">
+      <figcaption><a id="caption" href="assets/page-01.svg" target="_blank" rel="noopener">Open page 1 at full size</a></figcaption>
+    </figure>
+
+    <section aria-labelledby="evaluation">
+      <h2 id="evaluation">Comparison with OpenScore</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">F1 score</th><th scope="col">Strict</th><th scope="col">Realigned</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Pitch and onset</th><td id="strict"></td><td id="aligned"></td></tr>
+          <tr><th scope="row">Also match duration</th><td id="strict-duration"></td><td id="aligned-duration"></td></tr>
+        </tbody>
+      </table>
+      <p>The strict test matches 2,071 of 4,453 predicted note segments to 4,352 reference notes by pitch, onset, staff and measure index. A missing measure can shift every later comparison.</p>
+      <p>The realigned column uses the reference to pair measures. It helps diagnose those shifts. The recording contains no reference corrections.</p>
+      <noscript>Enable JavaScript for the scores and page controls, or <a href="https://github.com/dicnunz/quartet-recovery">read the original results</a>.</noscript>
+    </section>
+
+    <footer>
+      <nav aria-label="Project files">
+        <a href="https://github.com/dicnunz/quartet-recovery/blob/main/data/scan.pdf">Eight-page scan</a>
+        <a href="https://github.com/dicnunz/quartet-recovery/blob/main/results/prediction.musicxml">MusicXML</a>
+        <a href="https://github.com/dicnunz/quartet-recovery">Source and method</a>
+        <a href="sources.json">Checksums</a>
+      </nav>
+      <p>Engraved with Verovio. Reference from <a href="https://github.com/OpenScore/StringQuartets">OpenScore String Quartets</a>.
+        <a href="https://github.com/dicnunz/quartet-recovery/blob/main/PROVENANCE.md">Credits and licenses</a></p>
+    </footer>
+  </main>
+</body>
+</html>

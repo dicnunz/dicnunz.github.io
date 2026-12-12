@@ -783,6 +783,18 @@
     {
       "source": "output/manifest.json",
       "sha256": "519ccd66d910711ec98534261e849fd9f69fe29fc784dcbc421926a65cf9e792"
+    },
+    {
+      "source": "output/calibration.npz",
+      "sha256": "481c3cbd8655a3e8eb70a2b7d03fb45d265af35cdcad87112f0d734b2e4506d1"
+    },
+    {
+      "source": "output/verification.json",
+      "sha256": "7f0dab00c0b2b690f04ada1e211f89fd248a5befc8d1a3db4424c62c4383a1f1"
+    },
+    {
+      "source": "data/provenance.json",
+      "sha256": "ecfc01273f6f540a40c0aca6a0d4c1a45ca50907bfad1134c3ae24e2b39e2f17"
     }
   ]
 }

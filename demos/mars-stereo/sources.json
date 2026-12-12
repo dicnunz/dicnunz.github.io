@@ -1,33 +1,72 @@
 {
   "sources": [
     {
+      "source": "output/left.png",
+      "sha256": "60ebf5f1fd78895f8e09a874b6dbf10dff9cc66e71bb580535e707d0626e4af9",
+      "asset": "assets/left.png"
+    },
+    {
+      "source": "output/right.png",
+      "sha256": "6b7a596e09a52830f1823b21328695e38c957f3edc64c83cd3755a2358fbb8a9",
+      "asset": "assets/right.png"
+    },
+    {
       "source": "output/left-raw.png",
-      "asset": "assets/left-raw.png",
-      "sha256": "ba6491070326c6e3fa4133b8efcd81d679c4fddc254a6795ac3aab530dabc07d"
+      "sha256": "ba6491070326c6e3fa4133b8efcd81d679c4fddc254a6795ac3aab530dabc07d",
+      "asset": "assets/left-raw.png"
     },
     {
       "source": "output/right-raw.png",
-      "asset": "assets/right-raw.png",
-      "sha256": "89a5542c443a61e3f2f6e95eb787105bfdf82d0fe4eb7b888c258508c0154464"
-    },
-    {
-      "source": "output/left.png",
-      "asset": "assets/left.png",
-      "sha256": "60ebf5f1fd78895f8e09a874b6dbf10dff9cc66e71bb580535e707d0626e4af9"
+      "sha256": "89a5542c443a61e3f2f6e95eb787105bfdf82d0fe4eb7b888c258508c0154464",
+      "asset": "assets/right-raw.png"
     },
     {
       "source": "output/disparity.png",
-      "asset": "assets/disparity.png",
-      "sha256": "bec4e7d08c219b21bfebd0fa4223d9edc586dd6ad48b0198557b26080eb1fffc"
+      "sha256": "bec4e7d08c219b21bfebd0fa4223d9edc586dd6ad48b0198557b26080eb1fffc",
+      "asset": "assets/disparity.png"
     },
     {
       "source": "demo/preview.png",
-      "asset": "assets/preview.png",
-      "sha256": "9e917d6678bcb0cddd95b757d652a0986fdeef141aa29e5c5f86444bb7e94577"
+      "sha256": "9e917d6678bcb0cddd95b757d652a0986fdeef141aa29e5c5f86444bb7e94577",
+      "asset": "assets/preview.png"
     },
     {
       "source": "output/metrics.json",
       "sha256": "270d40f1bc2b9e40067544f1d8f894e06ccf19798b7802b1aac0e24731f0ee54"
+    },
+    {
+      "source": "output/terrain.npz",
+      "sha256": "f5739d5fe6a04aa041a593293862fca2bbb6939ac42cd4d69e32221b4df2de5d"
+    }
+  ],
+  "probes": [
+    {
+      "x": 398,
+      "y": 688,
+      "disparity": 84.625,
+      "right": 313.375,
+      "depth": 2.72
+    },
+    {
+      "x": 522,
+      "y": 407,
+      "disparity": 49.875,
+      "right": 472.125,
+      "depth": 4.62
+    },
+    {
+      "x": 464,
+      "y": 158,
+      "disparity": 22.1875,
+      "right": 441.8125,
+      "depth": 10.38
+    },
+    {
+      "x": 523,
+      "y": 407,
+      "disparity": 49.8125,
+      "right": 473.1875,
+      "depth": 4.63
     }
   ]
 }

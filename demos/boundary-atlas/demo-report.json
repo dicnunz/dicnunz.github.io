@@ -1,10 +1,10 @@
 {
   "kind": "analysis",
   "version": "1",
-  "generatedAt": "2026-09-06T18:55:16.844Z",
+  "generatedAt": "2026-12-12T18:36:58.494Z",
   "project": {
     "label": "ts-cross-feature-portal",
-    "rootPath": "/workspace/scratch/e671c73efcba/boundary-atlas/fixtures/ts-cross-feature-portal",
+    "rootPath": "fixtures/ts-cross-feature-portal",
     "repoName": "ts-cross-feature-portal"
   },
   "summary": {

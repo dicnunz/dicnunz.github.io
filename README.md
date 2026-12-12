@@ -1,6 +1,6 @@
 # Nicholas Dunzelman
 
-Source for [dicnunz.github.io](https://dicnunz.github.io/). A short personal profile in plain HTML and CSS. Older demos remain available at their existing URLs.
+Source for [dicnunz.github.io](https://dicnunz.github.io/). A short personal profile in plain HTML and CSS. [Project demos](demos/README.md) keep their original URLs.
 
 ## Preview and check
 
@@ -14,7 +14,7 @@ For a local preview, run `python3 -m http.server 8000` and open http://localhost
 
 ## Content
 
-Project descriptions follow the linked repositories. Preview images show actual results or running software. Mars imagery is NASA/JPL-Caltech; Golden Record source terms are documented in its [data notice](https://github.com/dicnunz/golden-record/blob/main/DATA-NOTICE.md).
+Project descriptions follow the linked repositories. Preview images show actual results or running software. Mars imagery comes from NASA/JPL-Caltech. Golden Record source terms appear in the [data notice](https://github.com/dicnunz/golden-record/blob/main/DATA-NOTICE.md).
 
 Develop demos in their own repositories, copy reviewed builds into `demos/`, and record their origin in [sources.json](demos/sources.json). Preserve saved-run and synthetic-data labels. Public display names may differ from compatibility paths.
 

@@ -1,1 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mars Stereo</title><meta name="description" content="Follow one real stereo pair from source pixels to a textured surface."><meta property="og:title" content="Mars Stereo"><meta property="og:description" content="Follow one real stereo pair from source pixels to a textured surface."><link rel="stylesheet" href="style.css"></head><body><main><header><a href="https://github.com/dicnunz/mars-stereo">Source &amp; method ↗</a><div class="eyebrow">Recorded results / mars-stereo</div><h1>Mars Stereo</h1><p>Follow one real stereo pair from source pixels to a textured surface.</p></header><div class="viewer"><figure class="frame"><img id="visual" src="assets/left-raw.png" alt="Left Navcam · raw source" decoding="async"></figure><div class="controls"><label for="choice">Choose a recorded result</label><div class="row"><button id="previous" aria-label="Previous result">←</button><select id="choice"></select><button id="next" aria-label="Next result">→</button></div><label for="position">Move through results</label><input id="position" type="range" min="0" value="0" step="1"></div><section><h2 id="caption"></h2><p id="note"></p><dl id="meta"></dl></section></div><aside><h2>Method and limitations</h2><p>Depth is distance along the rectified camera axis. Stereo consistency checks do not independently validate terrain accuracy. Shadows, occlusion and weak texture can produce missing or incorrect matches. These are saved views; the camera is not interactive here.</p><a href="https://github.com/dicnunz/mars-stereo#readme">Read provenance, verification and limitations</a></aside><footer>Controls select existing outputs. No scientific pipeline runs in this page. <a href="sources.json">Asset provenance</a>.</footer><noscript><p>Enable JavaScript to select the recorded outputs, or follow the source link to inspect them directly.</p></noscript></main><script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mars Stereo · Spirit, sol 767</title>
+  <meta name="description" content="Pick a rock in Spirit’s left navigation camera and see where the right camera found it. Inspect the stereo matches and the terrain they support.">
+  <meta property="og:title" content="Mars Stereo · Spirit, sol 767">
+  <meta property="og:image" content="https://dicnunz.github.io/demos/mars-stereo/assets/left.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="stereo.js"></script>
+  <script defer src="terrain.js"></script>
+  <script defer src="app.js"></script>
+<meta property="og:description" content="Pick a rock in Spirit’s left navigation camera and see where the right camera found it. Inspect the stereo matches and the terrain they support.">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Mars Stereo</h1>
+    <p>Spirit Navcam <span>·</span> Sol 767 <span>·</span> 1 March 2006</p>
+    <a href="https://github.com/dicnunz/mars-stereo">Source code</a>
+  </header>
+  <div class="readout">
+    <p id="instructions">Pick a point in the left image to measure depth. <span>Move one pixel with the arrow keys or ten with Shift.</span></p>
+    <dl role="status" aria-atomic="true">
+      <div><dt>Left pixel</dt><dd id="pixel">522, 407</dd></div>
+      <div><dt>Disparity</dt><dd id="shift">…</dd></div>
+      <div><dt>Forward depth</dt><dd id="depth">…</dd></div>
+    </dl>
+  </div>
+  <noscript>Enable JavaScript for the depth probe. Both rectified images are shown below.</noscript>
+  <div class="pair">
+    <section>
+      <div class="tools">
+        <h2>Left camera</h2>
+        <div class="examples" role="group" aria-label="Example points">
+          <button data-point="398,688">Near rock</button>
+          <button data-point="522,407">Boulder</button>
+          <button data-point="464,158">Ridge</button>
+        </div>
+      </div>
+      <div class="frame" id="probe" tabindex="0" role="application" aria-label="Depth probe on the left image" aria-describedby="instructions">
+        <img src="assets/left.png" width="1024" height="1024" draggable="false" alt="Rectified left camera view of the boulders and ridges ahead of Spirit">
+        <span class="target" id="leftMark" hidden></span>
+      </div>
+      <p class="note" id="sample">Rectified pair, 1024 × 1024 pixels.</p>
+    </section>
+    <section aria-label="Comparison">
+      <div class="tools modes" role="group" aria-label="Comparison view">
+        <button data-mode="right" aria-pressed="true">Right camera</button>
+        <button data-mode="disparity" aria-pressed="false">Disparity</button>
+        <button data-mode="terrain" aria-pressed="false">Terrain</button>
+      </div>
+      <div class="frame" id="comparison">
+        <img id="right" src="assets/right.png" width="1024" height="1024" draggable="false" alt="The same ground seen by Spirit’s right navigation camera">
+        <img id="disparity" hidden src="assets/disparity.png" width="1024" height="1024" alt="Disparity of accepted matches. Red is a larger shift, blue a smaller shift. Black indicates no match.">
+        <img id="still" hidden src="assets/preview.png" alt="Saved view of the reconstructed terrain with holes where data is missing">
+        <canvas id="terrain" width="1024" height="1024" hidden aria-label="Terrain mesh from the stereo pair, with gaps between unsupported points"></canvas>
+        <span id="offset" hidden></span>
+        <span class="target" id="rightMark" hidden></span>
+      </div>
+      <div id="orbit" hidden>
+        <label for="angle">View angle</label>
+        <input type="range" min="-25" max="25" step="1" value="-12" id="angle">
+        <button id="align">Face on</button>
+      </div>
+      <p class="note" id="viewNote">The second camera sits 20 cm to the right.</p>
+    </section>
+  </div>
+  <aside>
+    <div>
+      <h2>What moves between the two frames?</h2>
+      <p>A nearby rock shifts farther across the image than a distant ridge. The cameras were 20.03 cm apart. Divide that separation times the focal length (1,150 pixels) by the shift in pixels to get depth along the camera axis.</p>
+    </div>
+    <div>
+      <h2>Where the surface ends</h2>
+      <p><span id="accepted">A subset</span> of the 1,048,576 pixels passed the stereo checks. Areas with little texture, occlusions and the image margins leave gaps. A consistent match can still be wrong. No independent range measurements are available here.</p>
+    </div>
+  </aside>
+  <footer>
+    <span>Imagery courtesy NASA/JPL-Caltech</span>
+    <span>Before rectification &nbsp;<a href="assets/left-raw.png">Left</a> · <a href="assets/right-raw.png">Right</a></span>
+    <a href="https://github.com/dicnunz/mars-stereo/blob/main/docs/method.md">Method and limits</a>
+    <a href="sources.json">Checksums</a>
+  </footer>
+</main>
+</body>
+</html>

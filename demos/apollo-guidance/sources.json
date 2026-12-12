@@ -7,6 +7,22 @@
     {
       "source": "results/bench/trace.csv",
       "sha256": "5a4f0b7262381c23ba5377c9bb289beea128704cb5d0f77c6fe78b01ff6d8192"
+    },
+    {
+      "source": "results/bench/io.csv",
+      "sha256": "65db319c2fc08669a1318db9ef8de4f9c7799282f217ce999f3a8a383e0dd63d"
+    },
+    {
+      "source": "results/bench/fixture-writes.csv",
+      "sha256": "10af058d3e8fca102fe8e674a7712c4401e7823b59b8e2395c34bea75b62f124"
+    },
+    {
+      "source": "results/bench/summary.json",
+      "sha256": "9cc39d9f531c2885f9627f0409ef352c906e8d0a96e0e6072555581311aa61eb"
+    },
+    {
+      "source": "results/source-map.json",
+      "sha256": "9180b6d386d63be6c00c538d750feb3ef23f78edc799eaa1bf18ed5bfd342ad4"
     }
   ]
 }

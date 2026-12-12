@@ -22,7 +22,7 @@ const mime = {
   ".html": "text/html; charset=utf-8", ".css": "text/css; charset=utf-8",
   ".js": "text/javascript; charset=utf-8", ".json": "application/json; charset=utf-8",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg",
-  ".woff": "font/woff", ".woff2": "font/woff2", ".ico": "image/x-icon",
+  ".mp3": "audio/mpeg", ".woff": "font/woff", ".woff2": "font/woff2", ".ico": "image/x-icon",
 };
 
 async function serve(request, response) {
@@ -96,13 +96,13 @@ async function homepage(page) {
   await page.getByRole("link", { name: "Skip to content", exact: true }).press("Enter");
   assert.equal(await page.evaluate(() => document.activeElement.id), "content", "Skip link must move keyboard focus to main content");
   const links = await page.getByRole("navigation", { name: "Profiles", exact: true }).getByRole("link").evaluateAll((elements) => elements.map((element) => element.getAttribute("href")));
-  assert.deepEqual(links, ["https://x.com/nicdunz", "https://www.linkedin.com/in/nicdunz/"]);
+  assert.deepEqual(links, ["https://github.com/dicnunz", "https://x.com/nicdunz", "https://www.linkedin.com/in/nicdunz/"]);
   await countEquals(page.locator(".projects"), 0);
   await countEquals(page.locator("img.portrait"), 1);
 }
 
 async function boundary(page) {
-  assert.equal(await page.title(), "Import Graph | Import graph");
+  assert.equal(await page.title(), "Import Graph for TypeScript and JavaScript");
   await page.getByRole("link", { name: "Import Graph report workspace", exact: true }).waitFor({ state: "visible" });
   const modules = page.locator(".module-table tbody tr");
   const query = page.getByRole("searchbox", { name: "Search modules or import specifiers" });
@@ -139,7 +139,7 @@ async function counterexample(page) {
   assert.equal(entry.status, "fail");
   await eventually(async () => assert.equal((await page.locator(".status-fail").textContent()).trim(), "Failed"));
   const metrics = await page.locator(".metrics > div").evaluateAll((elements) => Object.fromEntries(elements.map((element) => [element.querySelector("dt").textContent, element.querySelector("dd").textContent])));
-  assert.deepEqual(metrics, { Seed: String(entry.seed), "Runs before failure": String(entry.numRuns), "Accepted shrinks": String(entry.numShrinks), "Shrink path": entry.counterexamplePath });
+  assert.deepEqual(metrics, { Seed: String(entry.seed), "Failed on run": String(entry.numRuns), "Accepted shrinks": String(entry.numShrinks), "Shrink path": entry.counterexamplePath });
   for (const [label, value] of [["Failing input", entry.failingInput.json], ["Expected", entry.expected.value.json], ["Actual", entry.actual.value.json]]) {
     const panel = page.locator(".code-frame").filter({ has: page.getByText(label, { exact: true }) });
     assert.deepEqual(JSON.parse(await panel.locator("pre").textContent()), value, `${label} must match the saved report`);
@@ -151,7 +151,10 @@ async function counterexample(page) {
 
 async function pixelmelt(page) {
   assert.equal(await page.title(), "Falling Sand");
-  await page.getByRole("link", { name: "Falling Sand home", exact: true }).waitFor({ state: "visible" });
+  const title = page.getByRole("heading", { name: "Falling Sand", exact: true });
+  await countEquals(page.getByRole("link", { name: "Falling Sand home" }), 0);
+  await page.keyboard.press("Tab");
+  assert.ok(await page.getByRole("button", { name: "Open scene", exact: true }).evaluate((element) => element === document.activeElement));
   const canvas = page.getByLabel("Material simulation canvas", { exact: true });
   await canvas.waitFor({ state: "visible" });
   await textEquals(page.getByTestId("tick-count"), "0");
@@ -166,6 +169,8 @@ async function pixelmelt(page) {
   });
   assert.ok(pixels.width > 0 && pixels.height > 0 && pixels.colors > 1, `Initial material canvas is blank or unpainted: ${JSON.stringify(pixels)}`);
   await page.getByRole("button", { name: "Step", exact: true }).click();
+  await textEquals(page.getByTestId("tick-count"), "1");
+  await title.click();
   await textEquals(page.getByTestId("tick-count"), "1");
   await textEquals(page.locator(".simulation-state"), "Paused");
   await page.getByRole("button", { name: "Step", exact: true }).click();
@@ -205,6 +210,7 @@ async function pixelmelt(page) {
 
 async function mission(page) {
   assert.equal(await page.title(), "Codex Sessions · Example workspace");
+  await page.getByText(/April 2026 experiment/).waitFor({ state: "visible" });
   await countEquals(page.locator("[data-lane-state]:visible"), 7);
   await page.getByRole("button", { name: "Needs review", exact: true }).click();
   await textEquals(page.locator("#lane-count"), "1 lane");
@@ -221,6 +227,27 @@ async function mission(page) {
 }
 
 async function crumby(page) {
+  const vertices = page.locator("#diagram button.vertex");
+  await countEquals(vertices, 18);
+  await textEquals(page.locator("#count"), "0 of 262,144 colorings work.");
+  const toggle = page.locator("#toggle");
+  await textEquals(toggle, "Remove h₂");
+  await toggle.click();
+  await countEquals(vertices, 17);
+  await textEquals(page.locator("#count"), "28 of 131,072 colorings work.");
+  const status = page.locator("#status");
+  await textEquals(status, "All three rules hold. Solution 1 of 28.");
+  await page.locator("#next").click();
+  await page.locator("#next").click();
+  await textEquals(status, "All three rules hold. Solution 3 of 28.");
+  await page.locator("#reset").click();
+  await textEquals(status, "All three rules hold. Solution 1 of 28.");
+  await toggle.click();
+  await countEquals(vertices, 18);
+  assert.match(await status.innerText(), /f₂/);
+}
+
+async function certificate(page) {
   const status = page.locator("#status");
   await textEquals(status, "Released witness: all three coloring rules hold.");
   await countEquals(page.locator("#vertices button"), 17);
@@ -253,22 +280,91 @@ async function asyncio(page) {
   }
 }
 
-async function recordedResults(page) {
-  const choice = page.locator('#choice');
-  const count = await choice.locator('option').count();
-  assert.ok(count > 1, 'Recorded outputs must be available');
-  const initial = await page.locator('#caption').textContent();
-  await page.getByRole('button', { name: 'Next result', exact: true }).click();
-  assert.equal(await choice.inputValue(), '1');
-  assert.notEqual(await page.locator('#caption').textContent(), initial);
-  await choice.selectOption(String(count - 1));
-  assert.equal(await page.locator('#position').inputValue(), String(count - 1));
-  assert.ok(await page.getByRole('button', { name: 'Next result', exact: true }).isDisabled());
-  await page.locator('#position').focus();
-  await page.keyboard.press('Home');
-  assert.equal(await choice.inputValue(), '0');
-  assert.equal(await page.locator('#caption').textContent(), initial);
+async function recordedResults(page, count, start = 0) {
+  const choice = page.locator("#choice");
+  const position = page.locator("#position");
+  const caption = page.locator("#caption");
+  await countEquals(choice.locator("option"), count);
+  assert.equal(await choice.inputValue(), String(start));
+  const initial = await caption.textContent();
+  const next = page.getByRole("button", { name: "Next result", exact: true });
+  await next.click();
+  assert.equal(await choice.inputValue(), String(start + 1));
+  assert.notEqual(await caption.textContent(), initial);
   await imagesLoad(page);
+  await choice.selectOption(String(count - 1));
+  assert.equal(await position.inputValue(), String(count - 1));
+  assert.ok(await next.isDisabled());
+  await imagesLoad(page);
+  await position.press("Home");
+  assert.equal(await choice.inputValue(), "0");
+  if (start === 0) assert.equal(await caption.textContent(), initial);
+  await imagesLoad(page);
+}
+
+async function apollo(page) {
+  await textEquals(page.locator("#R1"), "01406");
+  await recordedResults(page, 36, 29);
+  await textEquals(page.locator("#R1"), "");
+  for (const [jump, index] of [["entry", 9], ["failure", 13], ["alarm", 18], ["readout", 29]]) {
+    await page.locator("#" + jump).click();
+    assert.equal(await page.locator("#choice").inputValue(), String(index));
+    await textEquals(page.locator("#R1"), jump === "readout" ? "01406" : "");
+  }
+}
+
+async function voyager(page) {
+  await recordedResults(page, 156);
+  await page.locator("#inspection summary").click();
+  await page.locator("#scan").press("Home");
+  await textEquals(page.locator("#scan-label"), "Scan 1 of 512");
+  const first = await page.locator("#reset").innerText();
+  await page.locator("#scan").press("End");
+  await textEquals(page.locator("#scan-label"), "Scan 512 of 512");
+  assert.notEqual(await page.locator("#reset").innerText(), first);
+}
+
+async function eht(page) {
+  await recordedResults(page, 8);
+  for (const index of [5, 6, 7, 0]) {
+    await page.locator("#choice").selectOption(String(index));
+    assert.equal(await page.locator("#visual").isVisible(), index < 6);
+    assert.equal(await page.locator("#empty").isVisible(), index >= 6);
+    if (index >= 6) await textEquals(page.locator("#chi"), "No fit");
+  }
+}
+
+async function quartet(page) {
+  await recordedResults(page, 72);
+  await textEquals(page.locator("#strict"), "47.04%");
+  const audio = page.locator("#performance");
+  await eventually(async () => {
+    const duration = await audio.evaluate((element) => element.duration);
+    assert.ok(duration > 330 && duration < 350, "The full synthesized performance must load");
+  });
+}
+
+async function mars(page) {
+  await textEquals(page.locator("#depth"), "4.62 m");
+  await textEquals(page.locator("#shift"), "49.875 px");
+  const probe = page.locator("#probe");
+  await probe.press("ArrowRight");
+  await textEquals(page.locator("#pixel"), "523, 407");
+  await probe.click({ position: { x: 2, y: 2 } });
+  await textEquals(page.locator("#depth"), "Unknown");
+  await page.getByRole("button", { name: "Boulder", exact: true }).click();
+  await textEquals(page.locator("#pixel"), "522, 407");
+  await page.locator('[data-mode="disparity"]').click();
+  assert.ok(await page.locator("#disparity").isVisible());
+  await page.locator('[data-mode="terrain"]').click();
+  const terrain = page.locator("#terrain");
+  await terrain.waitFor({ state: "visible" });
+  const frame = () => terrain.evaluate((element) => element.toDataURL().length);
+  await eventually(async () => assert.ok(await frame() > 50000, "The terrain must be painted"));
+  const before = await frame();
+  await page.locator("#align").click();
+  assert.equal(await page.locator("#angle").inputValue(), "0");
+  await eventually(async () => assert.notEqual(await frame(), before));
 }
 
 async function vehicle(page) {
@@ -287,17 +383,18 @@ async function hiddenLeaf(page) {
 const pages = [
  {name:'vehicle-physics',route:'/demos/vehicle-physics/',heading:'Vehicle Physics',run:vehicle},
  {name:'hidden-leaf',route:'/demos/hidden-leaf/',heading:'Hidden Leaf',run:hiddenLeaf},
-  { name: "quartet-recovery", route: "/demos/quartet-recovery/", heading: "Quartet Recovery", run: recordedResults },
-  { name: "apollo-guidance", route: "/demos/apollo-guidance/", heading: "Apollo Guidance", run: recordedResults },
-  { name: "mars-stereo", route: "/demos/mars-stereo/", heading: "Mars Stereo", run: recordedResults },
-  { name: "eht-imaging", route: "/demos/eht-imaging/", heading: "EHT Imaging", run: recordedResults },
-  { name: "golden-record", route: "/demos/golden-record/", heading: "Golden Record", run: recordedResults },
+  { name: "quartet-recovery", route: "/demos/quartet-recovery/", heading: "Quartet Recovery", run: quartet },
+  { name: "apollo-guidance", route: "/demos/apollo-guidance/", heading: "Apollo Guidance", run: apollo },
+  { name: "mars-stereo", route: "/demos/mars-stereo/", heading: "Mars Stereo", run: mars },
+  { name: "eht-imaging", route: "/demos/eht-imaging/", heading: "EHT Imaging", run: eht },
+  { name: "golden-record", route: "/demos/golden-record/", heading: "Golden Record", run: voyager },
   { name: "home", route: "/", heading: "Nicholas Dunzelman", run: homepage },
   { name: "boundary-atlas", route: "/demos/boundary-atlas/", heading: "ts-cross-feature-portal", run: boundary },
   { name: "counterexample", route: "/demos/counterexample/", heading: "Chunk preserves all values", run: counterexample },
-  { name: "pixelmelt", route: "/demos/pixelmelt/", heading: "Strata", run: pixelmelt },
+  { name: "pixelmelt", route: "/demos/pixelmelt/", heading: "Falling Sand", run: pixelmelt },
   { name: "mission-control", route: "/demos/mission-control/", heading: "Codex Sessions", run: mission },
   { name: "crumby", route: "/demos/crumby/", heading: "Crumby coloring", run: crumby },
+  { name: "certificate", route: "/demos/crumby/certificate-inspector.html", heading: "Crumby coloring", run: certificate },
   { name: "asyncio", route: "/demos/asyncio/", heading: "The awaiter stops. The worker keeps going.", run: asyncio },
 ];
 

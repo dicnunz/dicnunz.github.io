@@ -1,1 +1,89 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Apollo Guidance</title><meta name="description" content="Scrub the real output-channel history of the initialized P63 test."><meta property="og:title" content="Apollo Guidance"><meta property="og:description" content="Scrub the real output-channel history of the initialized P63 test."><link rel="stylesheet" href="style.css"></head><body><main><header><a href="https://github.com/dicnunz/apollo-guidance">Source &amp; method ↗</a><div class="eyebrow">Recorded results / apollo-guidance</div><h1>Apollo Guidance</h1><p>Scrub the real output-channel history of the initialized P63 test.</p></header><div class="viewer"><figure class="frame"><div class="dsky"><div>P <strong id="P"></strong></div><div>V <strong id="V"></strong></div><div>N <strong id="N"></strong></div><div>R1 <strong id="R1"></strong></div><div>R2 <strong id="R2"></strong></div><div>R3 <strong id="R3"></strong></div></div></figure><div class="controls"><label for="choice">Choose a recorded result</label><div class="row"><button id="previous" aria-label="Previous result">←</button><select id="choice"></select><button id="next" aria-label="Next result">→</button></div><label for="position">Move through results</label><input id="position" type="range" min="0" value="0" step="1"></div><section><h2 id="caption"></h2><p id="note"></p><dl id="meta"></dl><h2>Nearest preceding recorded native instruction</h2><pre id="trace"></pre></section></div><aside><h2>Method and limitations</h2><p>The assembled Luminary 099 binary runs on the real emulated AGC engine. A synthetic state fixture permits P63 execution but produces alarm 01406 in the time-to-go solver. This is recorded execution of a failing test, not recovered flight telemetry or a completed landing. Blank registers are preserved.</p><a href="https://github.com/dicnunz/apollo-guidance#readme">Read provenance, verification and limitations</a></aside><footer>Controls select existing outputs. No scientific pipeline runs in this page. <a href="sources.json">Asset provenance</a>.</footer><noscript><p>Enable JavaScript to select the recorded outputs, or follow the source link to inspect them directly.</p></noscript></main><script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Apollo Guidance | Tracing alarm 01406</title>
+  <meta name="description" content="Follow Luminary 099 through a recorded VirtualAGC test, from the P63 entry point to alarm 01406 and its later display.">
+  <meta property="og:title" content="Apollo Guidance | Tracing alarm 01406">
+  <meta property="og:description" content="Inspect recorded instructions and display writes from a synthetic P63 test.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Apollo Guidance</h1>
+      <a href="https://github.com/dicnunz/apollo-guidance">Source on GitHub</a>
+    </header>
+    <p class="intro">Apollo 11’s lunar module software, Luminary 099, running in VirtualAGC.
+      This 30-second test uses a synthetic orbit and no spacecraft dynamics. The braking program reaches alarm 01406.</p>
+    <noscript>Enable JavaScript to step through the recording, or
+      <a href="https://github.com/dicnunz/apollo-guidance/tree/main/results/bench">inspect the trace files</a>.
+    </noscript>
+
+    <div class="jumps" role="group" aria-label="Jump to a recorded event">
+      <button id="entry">P63 entry<small></small></button>
+      <button id="failure">Bad return<small></small></button>
+      <button id="alarm">Alarm branch<small></small></button>
+      <button id="readout">Readout<small></small></button>
+    </div>
+
+    <div class="bench">
+      <div class="console">
+        <div class="dsky" role="group" aria-label="Decoded DSKY digits">
+          <div>Program<strong id="P"></strong></div>
+          <div>Verb<strong id="V"></strong></div>
+          <div>Noun<strong id="N"></strong></div>
+          <div>R1<strong id="R1"></strong></div>
+          <div>R2<strong id="R2"></strong></div>
+          <div>R3<strong id="R3"></strong></div>
+        </div>
+        <div class="controls">
+          <label id="counter" for="choice">Recorded event</label>
+          <select id="choice"></select>
+          <div class="stepper">
+            <button id="previous" aria-label="Previous result" title="Previous event">←</button>
+            <input id="position" type="range" min="0" value="0" step="1" aria-label="Step through recorded events">
+            <button id="next" aria-label="Next result" title="Next event">→</button>
+          </div>
+        </div>
+      </div>
+      <section aria-labelledby="caption">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="clock"><span id="time"></span><span id="cycle"></span></p>
+          <h2 id="caption"></h2>
+          <p id="note"></p>
+          <p id="source"></p>
+        </div>
+        <h3 id="trace-label">Native instruction</h3>
+        <p id="sample"></p>
+        <dl id="trace" aria-labelledby="trace-label">
+          <div><dt>Instruction</dt><dd id="instruction_count"></dd></div>
+          <div><dt>Cycle</dt><dd id="trace-cycle"></dd></div>
+          <div><dt>Bank, PC</dt><dd id="address"></dd></div>
+          <div><dt>Word</dt><dd id="word"></dd></div>
+          <div><dt>A</dt><dd id="a"></dd></div>
+          <div><dt>L</dt><dd id="l"></dd></div>
+          <div><dt>Q</dt><dd id="q"></dd></div>
+          <div><dt>Extended</dt><dd id="extended"></dd></div>
+        </dl>
+      </section>
+    </div>
+
+    <footer>
+      <p>The slider steps between events, so equal distances can span microseconds or seconds.
+        The panel shows stored relay digits, including blanks. Lamps and flashing are omitted.</p>
+      <p>Addresses, channels, words and registers are octal. Native instructions are traced throughout
+        the P63 entry region and guidance bank, and sampled every thousand instructions elsewhere.</p>
+      <nav aria-label="Evidence">
+        <a href="https://github.com/dicnunz/apollo-guidance/blob/main/docs/execution.md">Test setup</a>
+        <a href="https://github.com/dicnunz/apollo-guidance/tree/main/results/bench">Trace files</a>
+        <a href="https://www.ibiblio.org/apollo/listings/Luminary099/LUNAR_LANDING_GUIDANCE_EQUATIONS.agc.html">Guidance listing</a>
+        <a href="sources.json">Checksums</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

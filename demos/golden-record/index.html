@@ -1,1 +1,80 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Golden Record</title><meta name="description" content="Inspect every recovered raster, including planes that were too damaged for the film."><meta property="og:title" content="Golden Record"><meta property="og:description" content="Inspect every recovered raster, including planes that were too damaged for the film."><link rel="stylesheet" href="style.css"></head><body><main><header><a href="https://github.com/dicnunz/golden-record">Source &amp; method ↗</a><div class="eyebrow">Recorded results / golden-record</div><h1>Golden Record</h1><p>Inspect every recovered raster, including planes that were too damaged for the film.</p></header><div class="viewer"><figure class="frame"><img id="visual" src="assets/ch0-000.png" alt="Unretouched recovered grayscale raster ch0-000.png" decoding="async"></figure><div class="controls"><label for="choice">Choose a recorded result</label><div class="row"><button id="previous" aria-label="Previous result">←</button><select id="choice"></select><button id="next" aria-label="Next result">→</button></div><label for="position">Move through results</label><input id="position" type="range" min="0" value="0" step="1"></div><section><h2 id="caption"></h2><p id="note"></p><dl id="meta"></dl></section></div><aside><h2>Method and limitations</h2><p>These 156 planes come from a pinned public preservation waveform. They are not 156 verified photographs. Calibration constrains the geometry; timing errors and the approximate response model still affect detail. See the source manifest for the waveform digest.</p><a href="https://github.com/dicnunz/golden-record#readme">Read provenance, verification and limitations</a></aside><footer>Controls select existing outputs. No scientific pipeline runs in this page. <a href="sources.json">Asset provenance</a>.</footer><noscript><p>Enable JavaScript to select the recorded outputs, or follow the source link to inspect them directly.</p></noscript></main><script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Golden Record | Decoding Voyager’s images</title>
+  <meta name="description" content="Inspect 156 grayscale planes recovered from a stereo copy of Voyager’s Golden Record. Trace the 512 vertical scans of the calibration circle.">
+  <meta property="og:title" content="Golden Record | Decoding Voyager’s images">
+  <meta property="og:description" content="Browse the decoded signal by channel, plane and source interval.">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Golden Record</h1>
+      <p>About eight milliseconds of sound make one vertical line. These 156 grayscale planes came from a stereo preservation copy of Voyager’s Golden Record.</p>
+    </header>
+    <noscript>Enable JavaScript to browse the planes, or open the
+      <a href="https://github.com/dicnunz/golden-record/tree/main/output">decoded files</a>.</noscript>
+
+    <div class="viewer">
+      <div class="plates">
+        <div class="raster">
+          <img id="visual" src="assets/ch0-000.png" width="512" height="343" alt="Calibration circle decoded from channel 0, plane 000">
+          <span id="marker" hidden aria-hidden="true"></span>
+        </div>
+        <div id="strip" role="group" aria-label="Nearby planes"></div>
+        <details id="inspection">
+          <summary>Inspect the 512 calibration scans</summary>
+          <label for="scan" id="scan-label">Vertical scan</label>
+          <input id="scan" type="range" min="1" max="512" value="256" step="1">
+          <output id="reset" for="scan"></output>
+        </details>
+        <button id="origin" hidden>Return to calibration</button>
+      </div>
+
+      <div class="navigation">
+        <label for="choice">Channel and plane</label>
+        <select id="choice"></select>
+        <div class="stepper">
+          <button id="previous" aria-label="Previous result" title="Previous plane">←</button>
+          <input id="position" type="range" min="0" step="1" value="0" aria-label="Browse all planes">
+          <button id="next" aria-label="Next result" title="Next plane">→</button>
+        </div>
+      </div>
+
+      <section aria-labelledby="caption">
+        <h2 id="caption" aria-live="polite">Calibration circle</h2>
+        <dl>
+          <dt>Source interval</dt><dd id="interval"></dd>
+          <dt>Duration</dt><dd id="duration"></dd>
+          <dt>Fitted scan period</dt><dd id="period"></dd>
+          <dt>Vertical scans</dt><dd>512</dd>
+        </dl>
+        <div id="calibration">
+          <p>The record cover shows a circle. Fitting it set the image height to 343 pixels.
+            The measured ratio of its long and short axes after resizing is <span id="ratio"></span>.</p>
+        </div>
+        <div id="other" hidden>
+          <p>The decoder times each set of 512 scans separately. Weak reset pulses can leave edges wavy or shift details across neighboring columns.</p>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p>Each channel contains 78 planes. Some photographs occupy several color planes.
+        The decoder leaves those planes separate and retains analog damage.
+        The source copy’s chain of custody is unverified.</p>
+      <nav aria-label="Method and credits">
+        <a href="https://github.com/dicnunz/golden-record">Decoder and method</a>
+        <a href="https://science.nasa.gov/mission/voyager/golden-record-cover/">Cover instructions</a>
+        <a href="https://github.com/dicnunz/golden-record/blob/main/DATA-NOTICE.md">Image rights and credits</a>
+        <a href="sources.json">Checksums</a>
+      </nav>
+    </footer>
+  </main>
+</body>
+</html>

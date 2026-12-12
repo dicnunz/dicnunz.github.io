@@ -367,6 +367,19 @@
     {
       "source": "results/aligned-diagnostic.json",
       "sha256": "e28ce3c7e26b4caa68ed26172aa176ea47d6f443ead54c3cc0810521c6be8b62"
+    },
+    {
+      "source": "results/performance.mp3",
+      "sha256": "4d0934056a4774186499ab73a75c7427ad7ca6b815f98d8c031c1d52663379c2",
+      "asset": "assets/performance.mp3"
+    },
+    {
+      "source": "results/performance.json",
+      "sha256": "e5263eb6193f73de365a08f5af23e299a0cde9355dca41e81bc372be51a1470d"
+    },
+    {
+      "source": "results/freeze.json",
+      "sha256": "6143523f53a4e2c42a92ea08c15b2a4ac777b4c5840751afae8c85ab9d73cb48"
     }
   ]
 }

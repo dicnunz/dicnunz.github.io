@@ -1,5 +1,7 @@
 # Project demos
 
-Built output and saved reports from the linked project repositories. `sources.json` records the source commits. Falling Sand and Import Graph run in the browser. Property Check and the asyncio experiment show real saved runs; Codex Sessions uses an explicitly labeled synthetic hub. The certificate inspector shows one verified coloring record.
+[Source revisions](sources.json) link each page to the project that produced it. The URLs are stable even when a project changes its name.
 
-Display names in these snapshots match the portfolio; compatibility paths and saved report data retain their original names. To reproduce or change a project, use its source repository.
+[Mars Stereo](https://dicnunz.github.io/demos/mars-stereo/) measures depth from a recorded stereo pair. [Crumby coloring](https://dicnunz.github.io/demos/crumby/) checks all 262,144 assignments in the browser. The [certificate inspector](https://dicnunz.github.io/demos/crumby/certificate-inspector.html) opens a separate example from the released collection.
+
+Property Check, Asyncio Timeouts and Vehicle Physics display saved runs. The Codex Sessions example is a historical dashboard with synthetic data.

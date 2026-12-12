@@ -2,23 +2,26 @@
   {
     "demo": "pixelmelt",
     "repository": "https://github.com/dicnunz/falling-sand",
-    "source_commit": "28b8b3627fc2ccc39ebf76406d8af8affc4b5628",
+    "source_commit": "1558e60be559da02a471d0ce2c9190e0f72afc84",
     "kind": "interactive app",
-    "source_url": "https://github.com/dicnunz/falling-sand/tree/28b8b3627fc2ccc39ebf76406d8af8affc4b5628"
+    "source_url": "https://github.com/dicnunz/falling-sand/tree/1558e60be559da02a471d0ce2c9190e0f72afc84",
+    "presentation_changes": "Added Open Graph metadata for link previews."
   },
   {
     "demo": "boundary-atlas",
     "repository": "https://github.com/dicnunz/import-graph",
-    "source_commit": "66f95a05a4d42b21c5bce3c93ec98908812f8cfc",
-    "kind": "interactive app",
-    "source_url": "https://github.com/dicnunz/import-graph/tree/66f95a05a4d42b21c5bce3c93ec98908812f8cfc"
+    "source_commit": "60e7a1365c77bdee30de0baa89c7ea49ff4fdd43",
+    "kind": "interactive dependency report",
+    "source_url": "https://github.com/dicnunz/import-graph/tree/60e7a1365c77bdee30de0baa89c7ea49ff4fdd43",
+    "presentation_changes": "Added Open Graph metadata for link previews."
   },
   {
     "demo": "counterexample",
     "repository": "https://github.com/dicnunz/property-check",
-    "source_commit": "be2c0f410a5cd5e38f878d4063b16e328ee77ccf",
-    "kind": "saved example report",
-    "source_url": "https://github.com/dicnunz/property-check/tree/be2c0f410a5cd5e38f878d4063b16e328ee77ccf"
+    "source_commit": "beef2bb8e97e2e8f4432f947c8e045ad99f09e6b",
+    "kind": "recorded property test and shrink trace",
+    "source_url": "https://github.com/dicnunz/property-check/tree/beef2bb8e97e2e8f4432f947c8e045ad99f09e6b/demo",
+    "presentation_changes": "Added Open Graph metadata for link previews."
   },
   {
     "demo": "asyncio",
@@ -30,52 +33,53 @@
   {
     "demo": "crumby",
     "repository": "https://github.com/dicnunz/crumby-coloring",
-    "source_commit": "e3bc770d573e6bccfaaccc4f23f727b7f99a8abc",
-    "kind": "saved example report",
-    "source_url": "https://github.com/dicnunz/crumby-coloring/tree/e3bc770d573e6bccfaaccc4f23f727b7f99a8abc"
+    "source_commit": "4237e0ac4860ef00ac4c8ab2f91237246fa41c15",
+    "kind": "interactive coloring search and certificate checker",
+    "source_url": "https://github.com/dicnunz/crumby-coloring/tree/4237e0ac4860ef00ac4c8ab2f91237246fa41c15/docs/examples"
   },
   {
     "demo": "mission-control",
     "repository": "https://github.com/dicnunz/codex-sessions",
     "source_commit": "21bf71c2e712fefbd73d3809f80eb931445e1a8d",
-    "kind": "saved example report",
+    "kind": "historical example with synthetic data",
     "source_url": "https://github.com/dicnunz/codex-sessions/tree/21bf71c2e712fefbd73d3809f80eb931445e1a8d",
-    "presentation_changes": "Synthetic example workspace; rounded lease durations refer to the recorded snapshot time."
+    "presentation_changes": "The April 2026 design is labeled as historical. Rounded lease durations refer to the synthetic September snapshot."
   },
   {
     "demo": "golden-record",
     "repository": "https://github.com/dicnunz/golden-record",
-    "source_commit": "55f0a55db3369542482c085f3803283d051f5eb4",
-    "source_url": "https://github.com/dicnunz/golden-record/tree/55f0a55db3369542482c085f3803283d051f5eb4/web",
-    "kind": "recorded results inspector"
+    "source_commit": "1dd573b8a68131801e29fabdefd602de417611ee",
+    "source_url": "https://github.com/dicnunz/golden-record/tree/1dd573b8a68131801e29fabdefd602de417611ee/web",
+    "kind": "decoded raster planes and scan timings"
   },
   {
     "demo": "eht-imaging",
     "repository": "https://github.com/dicnunz/eht-imaging",
-    "source_commit": "794db7b803398bb6f416f56e62e30a9ac412146b",
-    "source_url": "https://github.com/dicnunz/eht-imaging/tree/794db7b803398bb6f416f56e62e30a9ac412146b/web",
-    "kind": "recorded results inspector"
+    "source_commit": "697da3301f8b1c69cc6437642874482c79536a26",
+    "source_url": "https://github.com/dicnunz/eht-imaging/tree/697da3301f8b1c69cc6437642874482c79536a26/web",
+    "kind": "recorded reconstructions and telescope coverage"
   },
   {
     "demo": "mars-stereo",
     "repository": "https://github.com/dicnunz/mars-stereo",
-    "source_commit": "c71022508062a13272817386ad44193c25b98c70",
-    "source_url": "https://github.com/dicnunz/mars-stereo/tree/c71022508062a13272817386ad44193c25b98c70/web",
-    "kind": "recorded results inspector"
+    "source_commit": "9f95d63ca528dc99ddf78e3f168a9df934cfcb3b",
+    "source_url": "https://github.com/dicnunz/mars-stereo/tree/9f95d63ca528dc99ddf78e3f168a9df934cfcb3b/web",
+    "kind": "interactive depth probe and terrain reconstruction",
+    "presentation_changes": "Added Open Graph metadata for link previews."
   },
   {
     "demo": "apollo-guidance",
     "repository": "https://github.com/dicnunz/apollo-guidance",
-    "source_commit": "266479191614297beb8a660f4f69518524db4194",
-    "source_url": "https://github.com/dicnunz/apollo-guidance/tree/266479191614297beb8a660f4f69518524db4194/web",
-    "kind": "recorded results inspector"
+    "source_commit": "38ff225c19c4aa37e1ef6f37d667f559167b0eda",
+    "source_url": "https://github.com/dicnunz/apollo-guidance/tree/38ff225c19c4aa37e1ef6f37d667f559167b0eda/web",
+    "kind": "recorded VirtualAGC test with synthetic input"
   },
   {
     "demo": "quartet-recovery",
     "repository": "https://github.com/dicnunz/quartet-recovery",
-    "source_commit": "0514e6a72423e891a1d8b5d0c2d15f523c5b5d7a",
-    "source_url": "https://github.com/dicnunz/quartet-recovery/tree/0514e6a72423e891a1d8b5d0c2d15f523c5b5d7a/web",
-    "kind": "recorded results inspector"
+    "source_commit": "1d5a314613e6c9b794fd8b14e1d2eb73da382e20",
+    "source_url": "https://github.com/dicnunz/quartet-recovery/tree/1d5a314613e6c9b794fd8b14e1d2eb73da382e20/web",
+    "kind": "recovered score and synthesized recording"
   },
   {
     "demo": "vehicle-physics",
